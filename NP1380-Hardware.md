@@ -6,8 +6,8 @@ SDRAM | [HY57V561620FTP-H](http://opennoah.github.io/datasheet/HY57V561620FTP-H.
 NAND | [K9GAG08U0M](http://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
 
 # Interfaces
-Interface | Comment
-----|----
-UART | Available, default: 115200, 8n1
-JTAG | Available
-Boot select | Available, USB boot working
+Interface | Availability | Comment
+----|----|----
+UART | UART0 | ttyS0 default: 115200bps, 8n1
+JTAG | Yes |
+Boot select | Yes | USB boot working
