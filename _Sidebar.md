@@ -1,6 +1,6 @@
 # Devices
 * NP1380
- + [Hardware](np1380_hardware)
- + [Software](np1380_software)
- + [Gallery](np1380_gallery)
+ + [Hardware](NP1380-Hardware)
+ + [Software](NP1380-Software)
+ + [Gallery](NP1380-Gallery)
 * NP1500
