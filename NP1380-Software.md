@@ -2,7 +2,7 @@
 Package | Progress | Comment
 ----|----|----
 U-Boot | Planned |
-kernel | Planned | Stable version 4.6.2
+kernel | Experimental | Stable version 4.10.1
 busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
 
 # Reverse engineering
