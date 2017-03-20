@@ -5,8 +5,8 @@ U-Boot | Planned |
 kernel | Experimental | Stable version 4.10.1
 busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
 
-# Mainstream kernel
-Kernel version 4.10.1 g100160b
+# Mainline kernel
+Kernel version 4.10.1 [g100160b](https://github.com/OpenNoah/linux-new/commit/100160b)
 
 Driver | Status
 ----|----
