@@ -5,7 +5,25 @@ U-Boot | Planned |
 kernel | Experimental | Stable version 4.10.1
 busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
 
-# Reverse engineering
+# Mainstream kernel
+Kernel version 4.10.1 g100160b
+
+Driver | Status
+----|----
+UART | OK
+OHCI (USB host) | Unkown
+MUSB (USB device) | OK, DMA unavailable
+USB gadgets | g_ether: OK
+MMC/SD | OK
+NAND/MTD/UBI | OK, compatible
+Framebuffer (LCD) | OK
+LCD backlight | Fail
+Audio | Unknown
+Keypad | Unknown
+CPU power management | Unknown
+cpufreqd | Not exist
+
+# Reverse engineering upgrade.bin
 Package | Progress | Comment
 ----|----|----
 upgrade.bin extraction | Partially working | Able to segment sections, not yet able to extract ubifs images.
