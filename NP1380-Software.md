@@ -6,7 +6,7 @@ kernel | Experimental | Stable version 4.10.1
 busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
 
 # The new kernel
-Kernel version 4.10.1 [g100160b](https://github.com/OpenNoah/linux-new/tree/100160b)
+Kernel version 4.10.4 [gaa75fbb](https://github.com/OpenNoah/linux-new/tree/aa75fbb)
 
 Driver | Status
 ----|----
