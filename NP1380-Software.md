@@ -2,7 +2,7 @@
 Package | Progress | Comment
 ----|----|----
 U-Boot | Planned |
-kernel | Experimental | Stable version 4.10.1
+kernel | Experimental | From mainline stable
 busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
 
 # The new kernel
