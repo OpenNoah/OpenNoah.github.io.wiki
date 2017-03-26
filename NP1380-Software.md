@@ -6,13 +6,13 @@ kernel | Experimental | From mainline stable
 busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
 
 # The new kernel
-Kernel version 4.10.5 [g920dac0](https://github.com/OpenNoah/linux-new/tree/920dac0)
+Kernel version 4.10.5 [g3bafc48](https://github.com/OpenNoah/linux-new/tree/g3bafc48)
 
 Driver | Status
 ----|----
 ADC | OK
 Battery | Conflict with MMC
-Touchscreen | Not exist
+Touchscreen | TSLIB OK, DMA unavailable
 UART | OK
 OHCI (USB host) | Untested
 MUSB (USB device) | OK, DMA unavailable
