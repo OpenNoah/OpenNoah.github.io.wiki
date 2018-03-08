@@ -11,3 +11,4 @@ Interface | Availability | Comment
 UART | UART0 | ttyS0 default: 115200bps, 8n1
 JTAG | Yes |
 Boot select | Yes | [USB boot working](https://opennoah.github.io/assets/usbboot1.4b-tools.7z)
+
