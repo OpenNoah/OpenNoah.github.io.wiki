@@ -1,14 +1,8 @@
 # Annotated PCB photos
 
-## Top
-![PCB top layer](http://opennoah.github.io/assets/NP1380/Top.svg)
+[PCB top layer](http://opennoah.github.io/assets/NP1380/Top.svg)
 
-[Link](http://opennoah.github.io/assets/NP1380/Top.svg)
-
-## Bottom
-![PCB bottom layer](http://opennoah.github.io/assets/NP1380/Bottom.svg)
-
-[Link](http://opennoah.github.io/assets/NP1380/Top.svg)
+[PCB bottom layer](http://opennoah.github.io/assets/NP1380/Bottom.svg)
 
 # Debug interfaces
 
