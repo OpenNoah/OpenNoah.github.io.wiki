@@ -9,6 +9,7 @@ busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/sourc
 Kernel version 4.10.8 [g27e35719](https://github.com/OpenNoah/linux-new/tree/27e35719)
 ```
 ARCH=mips make noah_np1380_defconfig
+ARCH=mips make -j8 uImage "KCFLAGS=-Wno-attribute-alias"
 ```
 
 Driver | Status
