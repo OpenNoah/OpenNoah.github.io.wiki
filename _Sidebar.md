@@ -5,3 +5,5 @@
  + [Gallery](NP1380-Gallery)
 * NP1500
  + [Hardware](NP1500-Hardware)
+# Software
+* [Notes](Notes)
