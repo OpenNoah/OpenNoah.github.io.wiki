@@ -21,7 +21,7 @@ UART | OK
 OHCI (USB host) | Untested
 MUSB (USB device) | OK, DMA unavailable
 USB gadgets | g_ether: OK
-MMC/SD | OK
+MMC/SD | OK, hotplug does not work
 NAND/MTD/UBI | OK, compatible
 Framebuffer (LCD) | OK
 LCD backlight | Fail
