@@ -50,7 +50,7 @@ PA0-PA31 | AF0 | Memory controller
 PB0-PB17 | AF0 | Memory controller
 PB18-PB19 | OUTPUT | Output, unknown?
 PB20-PB26 | AF0 | unknown?
-PB27 | INT, LOW | unknown?
+PB27 | INT, HIGH/LOW | MMC/SD detection, 1: present
 PB28 | INPUT | unknown?
 PB29 | INT, LOW | unknown?
 PB30 | INPUT | unknown?
@@ -67,15 +67,15 @@ PC27 | OUTPUT | unknown?
 PC28-PC29 | AF0 | unknown?
 PC30-PC31 | INPUT | unknown?
 ||
-PD0-PC6 | INPUT | unknown?
-PC7 | OUTPUT | unknown?
-PC8-PC13 | AF0 | unknown?
-PC14-PC17 | INPUT | unknown?
-PC18-PC21 | AF0 | unknown?
-PC22-PC24 | INPUT | unknown?
-PC25-PC26 | AF1 | unknown?
-PC27 | AF0 | unknown?
-PC28 | OUTPUT | unknown?
-PC29 | AF1 | unknown?
-PC30 | INPUT | unknown?
-PC31 | OUTPUT | unknown?
+PD0-PD6 | INPUT | unknown?
+PD7 | OUTPUT | unknown?
+PD8-PD13 | AF0 | MMC/SD controller
+PD14-PD17 | INPUT | unknown?
+PD18-PD21 | AF0 | unknown?
+PD22-PD24 | INPUT | unknown?
+PD25-PD26 | AF1 | unknown?
+PD27 | AF0 | unknown?
+PD28 | OUTPUT | unknown?
+PD29 | AF1/0 | Power button, 0: pressed
+PD30 | INPUT | unknown?
+PD31 | OUTPUT | unknown?
