@@ -33,6 +33,6 @@ cpufreqd | Not exist
 # Reverse engineering upgrade.bin
 Package | Progress | Comment
 ----|----|----
-upgrade.bin extraction | Partially working | Able to segment sections, not yet able to extract ubifs images.
-upgrade.bin creation | Partially working | Able to generate upgrade.bin by using a previously leaked program, but ubifs checksum is incorrect. Structure of upgrade.bin is known, apart from checksum algorithms.
-Customise upgrade | Working | By modifying initramfs packed in the upgrade kernel.
+upgrade.bin extraction | Partially working | Can extract sections, not yet able to extract ubifs images.
+upgrade.bin creation | Partially working | Can generate upgrade. bin, but no checksum support.
+Customised upgrade | Working | By modifying initramfs packed in the upgrade kernel.
