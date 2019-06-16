@@ -41,3 +41,41 @@ S6: SOUND | LT5 | RT4 |
 **LT4/RT5** | LEFT | DOWN | ESCAPE
 **LT5/RT6** | SOUND | MENU | PGDOWN
 **RT3** | VOL+ | VOL- | PGUP
+
+# GPIO configuration
+Group | Config | Function
+---|---|---
+PA0-PA31 | AF0 | Memory controller
+||
+PB0-PB17 | AF0 | Memory controller
+PB18-PB19 | OUTPUT | Output, unknown?
+PB20-PB26 | AF0 | unknown?
+PB27 | INT, LOW | unknown?
+PB28 | INPUT | unknown?
+PB29 | INT, LOW | unknown?
+PB30 | INPUT | unknown?
+PB31 | AF0 | unknown?
+||
+PC0-PC7 | AF0 | LCD controller
+PC8-PC15 | `[15:8]=IIIIOIOO` | unknown?
+PC16-PC17 | INPUT | unknown?
+PC18-PC20 | AF0 | unknown?
+PC21-PC22 | OUTPUT | unknown?
+PC23 | INPUT | unknown?
+PC24-PC26 | AF0 | unknown?
+PC27 | OUTPUT | unknown?
+PC28-PC29 | AF0 | unknown?
+PC30-PC31 | INPUT | unknown?
+||
+PD0-PC6 | INPUT | unknown?
+PC7 | OUTPUT | unknown?
+PC8-PC13 | AF0 | unknown?
+PC14-PC17 | INPUT | unknown?
+PC18-PC21 | AF0 | unknown?
+PC22-PC24 | INPUT | unknown?
+PC25-PC26 | AF1 | unknown?
+PC27 | AF0 | unknown?
+PC28 | OUTPUT | unknown?
+PC29 | AF1 | unknown?
+PC30 | INPUT | unknown?
+PC31 | OUTPUT | unknown?
