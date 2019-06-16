@@ -45,37 +45,38 @@ S6: SOUND | LT5 | RT4 |
 # GPIO configuration
 Group | Config | Function
 ---|---|---
-PA0-PA31 | AF0 | Memory controller
+PA0-PA31 | AF0 | Memory controller: Data bus
 ||
-PB0-PB17 | AF0 | Memory controller
-PB18-PB19 | OUTPUT | Output, unknown?
-PB20-PB26 | AF0 | unknown?
-PB27 | INT, HIGH/LOW | MMC/SD detection, 1: present
+PB0-PB16 | AF0 | Memory controller: Address bus
+PB17-PB18 | OUTPUT | Output, unknown?
+PB19-PB24 | AF0 | Memory controller: SDRAM specific
+PB25-PB26 | AF0 | Memory controller: Chip select
+PB27 | INT, HIGH/LOW | MMC/SD detection, 1: Present
 PB28 | INPUT | unknown?
 PB29 | INT, LOW | unknown?
 PB30 | INPUT | unknown?
-PB31 | AF0 | unknown?
+PB31 | AF0 | Memory controller: Write enable 0
 ||
-PC0-PC7 | AF0 | LCD controller
-PC8-PC15 | `[15:8]=IIIIOIOO` | unknown?
-PC16-PC17 | INPUT | unknown?
-PC18-PC20 | AF0 | unknown?
+PC0-PC7 | AF0 | LCD controller: Data bus
+PC8-PC17 | `[17:8]=II_IIIIOIOO` | unknown?
+PC18-PC20 | AF0 | LCD controller: Clock & sync
 PC21-PC22 | OUTPUT | unknown?
 PC23 | INPUT | unknown?
-PC24-PC26 | AF0 | unknown?
+PC24-PC26 | AF0 | Memory controller: Write enable 1-3
 PC27 | OUTPUT | unknown?
-PC28-PC29 | AF0 | unknown?
-PC30-PC31 | INPUT | unknown?
+PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
+PC30 | INPUT | Memory controller: NAND ready/busy?
+PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
 ||
 PD0-PD6 | INPUT | unknown?
 PD7 | OUTPUT | unknown?
 PD8-PD13 | AF0 | MMC/SD controller
 PD14-PD17 | INPUT | unknown?
-PD18-PD21 | AF0 | unknown?
+PD18-PD21 | AF0 | SSI
 PD22-PD24 | INPUT | unknown?
-PD25-PD26 | AF1 | unknown?
-PD27 | AF0 | unknown?
+PD25-PD26 | AF1 | UART0
+PD27 | AF0 | PWM4 output
 PD28 | OUTPUT | unknown?
-PD29 | AF1/0 | Power button, 0: pressed
+PD29 | AF1/0 | Power button, 0: Pressed
 PD30 | INPUT | unknown?
 PD31 | OUTPUT | unknown?
