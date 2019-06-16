@@ -34,5 +34,5 @@ cpufreqd | Not exist
 Package | Progress | Comment
 ----|----|----
 upgrade.bin extraction | Partially working | Can extract sections, not yet able to extract ubifs images.
-upgrade.bin creation | Partially working | Can generate upgrade. bin, but no checksum support.
+upgrade.bin creation | Partially working | Can generate upgrade.bin, but no checksum support.
 Customised upgrade | Working | By modifying initramfs packed in the upgrade kernel.
