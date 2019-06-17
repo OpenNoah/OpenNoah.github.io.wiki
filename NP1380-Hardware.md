@@ -75,7 +75,7 @@ PD14-PD17 | INPUT | unknown?
 PD18-PD21 | AF0 | SSI
 PD22-PD24 | INPUT | unknown?
 PD25-PD26 | AF1 | UART0
-PD27 | AF0 | PWM4 output
+PD27 | AF0/OUTPUT | PWM4 output, LCD backlight
 PD28 | OUTPUT | unknown?
 PD29 | AF1/0 | Power button, 0: Pressed
 PD30 | INPUT | unknown?
