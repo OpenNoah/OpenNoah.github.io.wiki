@@ -68,10 +68,17 @@ PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
 PC30 | INPUT | Memory controller: NAND ready/busy?
 PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
 ||
-PD0-PD6 | INPUT | unknown?
-PD7 | OUTPUT | unknown?
+PD0 | INPUT | Matrix keyboard: RT3
+PD1 | INPUT | Matrix keyboard: LT3/RT4
+PD2 | INPUT/OUTPUT | Matrix keyboard: LT7
+PD3 | INPUT/OUTPUT | Matrix keyboard: LT6
+PD4-PD6 | INPUT | unknown?
+PD7 | OUTPUT/INPUT | Matrix keyboard: RT7
 PD8-PD13 | AF0 | MMC/SD controller
-PD14-PD17 | INPUT | unknown?
+PD14 | INPUT | unknown?
+PD15 | INPUT | Matrix keyboard: LT5/RT6
+PD16 | INPUT | unknown?
+PD17 | INPUT | Matrix keyboard: LT4/RT5
 PD18-PD21 | AF0 | SSI
 PD22-PD24 | INPUT | unknown?
 PD25-PD26 | AF1 | UART0
