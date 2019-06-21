@@ -63,7 +63,7 @@ PC18-PC20 | AF0 | LCD controller: Clock & sync
 PC21-PC22 | OUTPUT | unknown?
 PC23 | INPUT | unknown?
 PC24-PC26 | AF0 | Memory controller: Write enable 1-3
-PC27 | OUTPUT | unknown?
+PC27 | OUTPUT | MMC/SD power, active low
 PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
 PC30 | INPUT | Memory controller: NAND ready/busy?
 PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
