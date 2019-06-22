@@ -1,10 +1,65 @@
 # Overview
+
 Hardware | Part number | Features
 ----|----|----
 CPU | Ingenic JZ4740 | **336MHz** JzRISC 32bits (mipsel)
+SDRAM | Unknown? | **64MiB** (Unknown?)
+NAND | [K9GAG08U0M?](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
 
 # Interfaces
+
 Interface | Availability | Comment
 ----|----|----
 UART | UART0 | ttyS0 default: 115200bps, 8n1
 JTAG | Yes |
+Boot select | Unknown | [USB boot working](https://github.com/OpenNoah/usbboot)
+
+# Keypad layout
+Unknown?
+
+# GPIO configuration
+Group | Config | Function
+---|---|---
+PA0-PA31 | AF0 | Memory controller: Data bus
+||
+PB0-PB16 | AF0 | Memory controller: Address bus
+PB17-PB18 | OUTPUT, HIGH | Output, unknown?
+PB19-PB24 | AF0 | Memory controller: SDRAM specific
+PB25-PB26 | AF0 | Memory controller: Chip select
+PB27 | INT, HIGH/LOW | MMC/SD detection, 1: Present
+PB28 | INPUT, HIGH | unknown?
+PB29 | INT, HIGH | unknown?
+PB30 | INPUT, HIGH | polling, unknown?
+PB31 | AF0 | Memory controller: Write enable 0
+||
+PC0-PC7 | AF0 | LCD controller: Data bus
+PC8-PC16 | `[16:8]=I_IIIIOIII,1_11110011` | unknown?
+PC17 | INPUT | Matrix keyboard column
+PC18-PC20 | AF0 | LCD controller: Clock & sync
+PC21 | OUTPUT, HIGH | unknown?
+PC22 | OUTPUT, LOW | unknown?
+PC23 | INPUT, HIGH | unknown?
+PC24-PC26 | AF0 | Memory controller: Write enable 1-3
+PC27 | OUTPUT | MMC/SD power, active low
+PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
+PC30 | INPUT | Memory controller: NAND ready/busy?
+PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
+||
+PD0 | INPUT | Matrix keyboard column
+PD1 | INPUT | Matrix keyboard column
+PD2 | OUTPUT/INPUT | Matrix keyboard row
+PD3 | INPUT, HIGH | unknown?
+PD4-PD7 | INPUT, HIGH | Matrix keyboard unknown?
+PD8-PD13 | AF0 | MMC/SD controller
+PD14 | INPUT | Matrix keyboard column
+PD15 | INPUT/OUTPUT | Matrix keyboard row
+PD16 | INPUT, HIGH | unknown?
+PD17 | INPUT/OUTPUT | Matrix keyboard row
+PD18-PD21 | AF0 | SSI
+PD22-PD24 | INPUT, HIGH | unknown?
+PD25-PD26 | AF1 | UART0
+PD27 | AF0/OUTPUT | PWM4 output, LCD backlight
+PD28 | OUTPUT, LOW | unknown?
+PD29 | AF1/0 | Power button, 0: Pressed
+PD30 | INPUT/OUTPUT | Matrix keyboard row
+PD31 | INPUT/OUTPUT | Matrix keyboard row
