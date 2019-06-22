@@ -61,7 +61,7 @@ PC0-PC7 | AF0 | LCD controller: Data bus
 PC8-PC17 | `[17:8]=II_IIIIOIOO` | unknown?
 PC18-PC20 | AF0 | LCD controller: Clock & sync
 PC21-PC22 | OUTPUT | unknown?
-PC23 | INPUT | unknown?
+PC23 | INPUT | u-boot: LCD Select: IO_C23=1
 PC24-PC26 | AF0 | Memory controller: Write enable 1-3
 PC27 | OUTPUT | MMC/SD power, active low
 PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
