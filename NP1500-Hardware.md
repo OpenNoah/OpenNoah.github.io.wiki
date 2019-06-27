@@ -28,8 +28,8 @@ PB19-PB24 | AF0 | Memory controller: SDRAM specific
 PB25-PB26 | AF0 | Memory controller: Chip select
 PB27 | INT, HIGH/LOW | MMC/SD detection, 1: Present
 PB28 | INPUT, HIGH | unknown?
-PB29 | INT, HIGH | unknown?
-PB30 | INPUT, HIGH | polling, unknown?
+PB29 | INT, HIGH | Probably WLAN?
+PB30 | INPUT, HIGH | Polling, unknown?
 PB31 | AF0 | Memory controller: Write enable 0
 ||
 PC0-PC7 | AF0 | LCD controller: Data bus
