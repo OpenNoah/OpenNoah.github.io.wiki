@@ -3,8 +3,9 @@
 Hardware | Part number | Features
 ----|----|----
 CPU | Ingenic JZ4740 | **336MHz** JzRISC 32bits (mipsel)
-SDRAM | Unknown? | **64MiB** (Unknown?)
-NAND | [K9GAG08U0M?](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
+SDRAM | [HY57V561620FTP-6](https://www.skhynix.com/product/filedata/fileDownload.do?seq=4487) | **64MiB** (2x 4Banks x 4M x 16bits)
+NAND (np1501 variant) | [K9GAG08U0M](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
+NAND (np1500 variant) | Manufacturer ID: 0xad, Chip ID: 0xd3 | **2GiB** (2x 4096Blocks x 128Pages x (2k+?)Bytes)
 
 # Interfaces
 
