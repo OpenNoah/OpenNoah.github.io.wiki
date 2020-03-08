@@ -5,8 +5,8 @@ The only known difference is NAND chips.
 
 Codename | Serial number prefix | Version (NAND)
 ----|----|----
-np1500 | 1622 / 1701 | SM (Samsung)
-np1501 | 1621 | HY (SK Hynix)
+np1500 | 1621 | HY (SK Hynix)
+np1501 | 1622 / 1701 | SM (Samsung)
 
 Hardware | Part number | Features
 ----|----|----
