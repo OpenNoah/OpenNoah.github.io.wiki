@@ -43,6 +43,12 @@ S6: SOUND | LT5 | RT4 |
 **LT5/RT6** | SOUND | MENU | PGDOWN
 **RT3** | VOL+ | VOL- | PGUP
 
+## Mainline issues
+
+The matrix keyboard driver from original Noah kernel uses timer-initiated scanning, however mainline kernel uses interrupt-driven key press detection.
+
+After some experiments, it seems JZ4740 disables GPIO internal pull-up resistors in interrupt mode, and there is no pull-up resistors on the PCB. Which means it won't work reliably with mainline kernel implementation.
+
 # GPIO configuration
 Group | Config | Function
 ---|---|---
