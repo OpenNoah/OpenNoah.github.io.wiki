@@ -4,7 +4,7 @@ Hardware | Part number | Features
 ----|----|----
 CPU | Ingenic JZ4740 [PM](https://opennoah.github.io/datasheet/JZ4740_pm.pdf) [DS](https://opennoah.github.io/datasheet/JZ4740_ds.pdf) | **336MHz** JzRISC 32bits (mipsel)
 SDRAM | [HY57V561620FTP-H](https://opennoah.github.io/datasheet/HY57V561620FTP-H.pdf) | **64MiB** (2x 4Banks x 4M x 16bits)
-NAND | [K9GAG08U0M](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
+NAND | [K9GAG08U0M](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+128)Bytes)
 LCD | [PT035TN01-v3](https://opennoah.github.io/datasheet/PT035TN01-v3.pdf) | 320x240 8-bit RGB mode
 
 # Interfaces
