@@ -47,6 +47,6 @@ https://github.com/OpenNoah/mtd-utils/blob/master/ubi-utils/new-utils/src/unubir
 
 2. Use ubidump to extract files from ubifs images
 
-```sudo python ./ubidump.py --savedir root -p rootfs.img```
+```sudo python ./ubidump.py --savedir rootfs -p rootfs.img```
 
 https://github.com/nlitsme/ubidump
