@@ -2,7 +2,7 @@
 
 ## [UART, USB-BOOT and JTAG](https://opennoah.github.io/assets/NP2150/Bottom.svg)
 
-![UART, USB-BOOT and JTAG](https://opennoah.github.io/assets/NP2150/Bottom.svg)
+[![UART, USB-BOOT and JTAG](https://opennoah.github.io/assets/NP2150/Bottom.svg)](https://opennoah.github.io/assets/NP2150/Bottom.svg)
 
 # External
 

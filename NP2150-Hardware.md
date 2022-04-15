@@ -7,6 +7,7 @@ SDRAM | [HY57V561620FTP-6](https://opennoah.github.io/datasheet/HY57V561620FTP-H
 NAND | [K9GAG08U0M](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
 LCD | [AT043TN24](https://opennoah.github.io/datasheet/AT043TN24-480272.pdf) | 480x272 18-bit parallel mode
 USB hub | [AU9254](https://opennoah.github.io/datasheet/1809140213_Alcor-Micro-AU9254A21-HAS-GR_C6511.pdf) | 4-port USB 1.1 hub controller
+I2C IO port | [CAT9555Y1](https://opennoah.github.io/datasheet/CAT9555-D.PDF) | 16-bit IO port with interrupt
 
 # Interfaces
 
@@ -24,7 +25,7 @@ Presumably the USB hub chip also serves the USB-HOST port.
 
 # Keypad layout
 
-Matrix keyboard not directly conencted to SoC, extra interface chip used?
+Matrix keyboard is connected to the I2C IO port chip.
 
 # GPIO configuration
 Group | Config | Function
