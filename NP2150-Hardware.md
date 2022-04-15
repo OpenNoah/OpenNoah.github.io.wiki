@@ -5,7 +5,7 @@ Hardware | Part number | Features
 CPU | Ingenic JZ4740 [PM](https://opennoah.github.io/datasheet/JZ4740_pm.pdf) [DS](https://opennoah.github.io/datasheet/JZ4740_ds.pdf) | **336MHz** JzRISC 32bits (mipsel)
 SDRAM | [HY57V561620FTP-6](https://opennoah.github.io/datasheet/HY57V561620FTP-H.pdf) | **64MiB** (2x 4Banks x 4M x 16bits)
 NAND | [K9GAG08U0M](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
-LCD | [AT043TN24](https://opennoah.github.io/datasheet/AT043TN24-480272.pdf) | 484x272
+LCD | [AT043TN24](https://opennoah.github.io/datasheet/AT043TN24-480272.pdf) | 480x272 18-bit parallel mode
 USB hub | [AU9254](https://opennoah.github.io/datasheet/1809140213_Alcor-Micro-AU9254A21-HAS-GR_C6511.pdf) | 4-port USB 1.1 hub controller
 
 # Interfaces
