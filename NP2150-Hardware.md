@@ -74,4 +74,4 @@ PD27 | AF0 | PWM4 output, LCD backlight, 1: on
 PD28 | OUTPUT | ?
 PD29 | AF1/0 | Power button, 0: pressed
 PD30 | OUTPUT | Matrix keyboard power, 0: on
-PD31 | OUTPUT | Express card LED, 0 AND switch on: on
+PD31 | OUTPUT | Express card LED, 0: on<br>(also requires USB hub power and Express card switch on)
