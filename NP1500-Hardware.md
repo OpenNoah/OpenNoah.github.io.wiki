@@ -24,9 +24,19 @@ JTAG | Yes |
 Boot select | Yes | [USB boot working](https://github.com/OpenNoah/usbboot)
 
 # Keypad layout
+
 Unknown?
 
+# WLAN card interface
+
+GND | 5V | PC9  | PD21 | PC11 | PC16 | PD19 | PD20
+----|----|------|------|------|------|------|------
+GND | 5V | PC15 | PC13 | PC14 | PC12 | PD18 | PC10
+
+![wlan_port.svg](https://opennoah.github.io/assets/NP1500/wlan_port.svg)
+
 # GPIO configuration
+
 Group | Config | Function
 ---|---|---
 PA0-PA31 | AF0 | Memory controller: Data bus
@@ -42,7 +52,11 @@ PB30 | INPUT, HIGH | Polling, unknown?
 PB31 | AF0 | Memory controller: Write enable 0
 ||
 PC0-PC7 | AF0 | LCD controller: Data bus
-PC8-PC16 | `[16:8]=I_IIIIOIII,1_11110011` | ?
+PC8 | INPUT, HIGH | ?
+PC9 | INPUT, HIGH | WLAN port
+PC10-PC11 | INPUT, LOW | WLAN port
+PC12 | OUTPUT, HIGH | WLAN port
+PC13-PC16 | INPUT, HIGH | WLAN port
 PC17 | INPUT | Matrix keyboard column
 PC18-PC20 | AF0 | LCD controller: Clock & sync
 PC21 | OUTPUT | LCD enable, 1: on
@@ -64,7 +78,7 @@ PD14 | INPUT | Matrix keyboard column
 PD15 | INPUT/OUTPUT | Matrix keyboard row
 PD16 | INPUT, HIGH | ?
 PD17 | INPUT/OUTPUT | Matrix keyboard row
-PD18-PD21 | AF0 | SSI
+PD18-PD21 | AF0 | WLAN port, SSI
 PD22-PD24 | INPUT, HIGH | ?
 PD25-PD26 | AF1 | UART0
 PD27 | AF0/OUTPUT | PWM4 output, LCD backlight
