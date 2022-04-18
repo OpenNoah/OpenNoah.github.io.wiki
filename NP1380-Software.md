@@ -1,52 +1,30 @@
-# Open source base system
-Package | Progress | Comment
-----|----|----
-U-Boot | Planned |
-kernel | Experimental | From mainline stable
-busybox | Working | [Debian 1:1.22.0-9+deb8u1](https://packages.debian.org/source/jessie/busybox)
-
-# The new kernel
-Kernel version 4.10.8 [g27e35719](https://github.com/OpenNoah/linux-new/tree/27e35719)
 ```
-ARCH=mips make noah_np1380_defconfig
-ARCH=mips make -j8 uImage "KCFLAGS=-Wno-attribute-alias"
+TODO banner art
+```
+
+# linux-new kernel
+
+Kernel version 5.17.3
+
+```
+make ARCH=mips CROSS_COMPILE=mipsel-linux- noah_np1380_defconfig
+make ARCH=mips CROSS_COMPILE=mipsel-linux- uImage
 ```
 
 Driver | Status
 ----|----
 ADC | OK
-Battery | Conflict with MMC
-Touchscreen | TSLIB OK, DMA unavailable
+Battery | ?
+Touchscreen | TSLIB OK, no DMA
 UART | OK
-OHCI (USB host) | Untested
-MUSB (USB device) | OK, DMA unavailable
+OHCI (USB host) | OK, no DMA
+MUSB (USB device) | OK, no DMA
 USB gadgets | g_ether: OK
-MMC/SD | OK, hotplug does not work
-NAND/MTD/UBI | OK, compatible
+MMC/SD | OK, hotplug unknown
+NAND/MTD/UBI | ubi does not support MLC
 Framebuffer (LCD) | OK
-LCD backlight | Fail
+LCD backlight | OK
 Audio | Unknown
-Keypad | Unknown
+Keypad | No keymap in DT yet
 CPU power management | Unknown
 cpufreqd | Not exist
-
-# Reverse engineering upgrade.bin
-Package | Progress | Comment
-----|----|----
-upgrade.bin extraction | Partially working | Can extract sections, can extract ubifs images.
-upgrade.bin creation | Partially working | Can generate upgrade.bin, but no checksum support.
-Customised upgrade | Working | By modifying initramfs packed in the upgrade kernel.
-
-# Extract ubifs images
-
-1. Use the rough unubirefimg code I reversed from ubirefimg to convert binary sections back to ubifs images
-
-```unubirefimg rootfs.bin rootfs.img```
-
-https://github.com/OpenNoah/mtd-utils/blob/master/ubi-utils/new-utils/src/unubirefimg.c
-
-2. Use ubidump to extract files from ubifs images
-
-```sudo python ./ubidump.py --savedir rootfs -p rootfs.img```
-
-https://github.com/nlitsme/ubidump
