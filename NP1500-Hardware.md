@@ -23,9 +23,18 @@ UART | UART0 | ttyS0 default: 115200bps, 8n1
 JTAG | Yes |
 Boot select | Yes | [USB boot working](https://github.com/OpenNoah/usbboot)
 
-# Keypad layout
+# Matrix keypad layout
 
-Unknown?
+&nbsp;   | **PD2**     | **PD3**        | **PD15** | **PD17** | **PD30** | **PD31**
+---------|-------------|----------------|----------|----------|----------|---------
+**PC17** | Back (Top)  | PgUp/A (Top)   | Menu     | C */*    | D *#*    | R *4*
+**PD0**  | Right (Top) | Left (Top)     | Shift    | X *>*    | Z *<*    | E *3*
+**PD1**  | Down (Top)  | Up (Top)       | IME      | V *?*    | F *%*    | T *5*
+**PD4**  | -           | W *2*          | Del      | M *\\*   | J *\**   | I *8*
+**PD5**  | -           | S *@*          | Caps     | N *;*    | H *.*    | U *7*
+**PD6**  | -           | A *!*          | Sound    | ' *"*    | K *(*    | O *9*
+**PD7**  | -           | Q *1*          | Back     | Enter    | L *)*    | P *0*
+**PD14** | Enter (Top) | PgDown/B (Top) | Space    | B *:*    | G *,*    | Y *6*
 
 # WLAN card interface
 
@@ -47,8 +56,8 @@ PB19-PB24 | AF0 | Memory controller: SDRAM specific
 PB25-PB26 | AF0 | Memory controller: Chip select
 PB27 | INT, HIGH/LOW | MMC/SD detection, 1: Present
 PB28 | INPUT, HIGH | ?
-PB29 | INT, HIGH | Probably WLAN?
-PB30 | INPUT, HIGH | Polling, unknown?
+PB29 | INT, HIGH | ?
+PB30 | INPUT, HIGH | Polling?
 PB31 | AF0 | Memory controller: Write enable 0
 ||
 PC0-PC7 | AF0 | LCD controller: Data bus
@@ -57,7 +66,7 @@ PC9 | INPUT, HIGH | WLAN port
 PC10-PC11 | INPUT, LOW | WLAN port
 PC12 | OUTPUT, HIGH | WLAN port
 PC13-PC16 | INPUT, HIGH | WLAN port
-PC17 | INPUT | Matrix keyboard column
+PC17 | IO | Matrix keyboard column
 PC18-PC20 | AF0 | LCD controller: Clock & sync
 PC21 | OUTPUT | LCD enable, 1: on
 PC22 | OUTPUT, LOW | ?
@@ -68,21 +77,18 @@ PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
 PC30 | INPUT | Memory controller: NAND ready/busy?
 PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
 ||
-PD0 | INPUT | Matrix keyboard column
-PD1 | INPUT | Matrix keyboard column
-PD2 | OUTPUT/INPUT | Matrix keyboard row
-PD3 | INPUT, HIGH | ?
-PD4-PD7 | INPUT, HIGH | Matrix keyboard, unknown?
+PD0-PD1 | IO | Matrix keyboard column
+PD2-PD3 | IO | Matrix keyboard row
+PD4-PD7 | IO | Matrix keyboard column
 PD8-PD13 | AF0 | MMC/SD controller
-PD14 | INPUT | Matrix keyboard column
-PD15 | INPUT/OUTPUT | Matrix keyboard row
+PD14 | IO | Matrix keyboard column
+PD15 | IO | Matrix keyboard row
 PD16 | INPUT, HIGH | ?
-PD17 | INPUT/OUTPUT | Matrix keyboard row
+PD17 | IO | Matrix keyboard row
 PD18-PD21 | AF0 | WLAN port, SSI
 PD22-PD24 | INPUT, HIGH | ?
 PD25-PD26 | AF1 | UART0
 PD27 | AF0/OUTPUT | PWM4 output, LCD backlight
 PD28 | OUTPUT, LOW | ?
 PD29 | AF1/0 | Power button, 0: Pressed
-PD30 | INPUT/OUTPUT | Matrix keyboard row
-PD31 | INPUT/OUTPUT | Matrix keyboard row
+PD30-PD31 | IO | Matrix keyboard row
