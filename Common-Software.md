@@ -2,7 +2,7 @@
 
 Package | Progress | Comment
 ----|----|----
-U-Boot | Planned |
+U-Boot | WIP | [release](https://github.com/OpenNoah/u-boot)
 kernel | WIP | [mainline stable](https://github.com/OpenNoah/linux-new)
 busybox | Working | [rootfs](https://github.com/OpenNoah/rootfs)
 
