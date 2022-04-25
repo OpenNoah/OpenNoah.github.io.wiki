@@ -2,17 +2,17 @@
 
 Package | Progress | Comment
 ----|----|----
-U-Boot | WIP | [release](https://github.com/OpenNoah/u-boot)
+u-boot | WIP | [release](https://github.com/OpenNoah/u-boot)
 kernel | WIP | [mainline stable](https://github.com/OpenNoah/linux-new)
 busybox | Working | [rootfs](https://github.com/OpenNoah/rootfs)
 
 # Reverse engineering upgrade.bin
 
-Package | Progress | Comment
-----|----|----
-upgrade.bin extraction | Working | Can extract sections, can extract ubifs images.
-upgrade.bin creation | Working | Can generate upgrade.bin, has checksum support.
-Customised upgrade | Working | By modifying initramfs packed in the upgrade kernel.
+Package | Comment
+----|----
+upgrade.bin extraction | Can extract sections, can extract ubifs images.
+upgrade.bin creation | Can generate upgrade.bin, has checksum support.
+Customised upgrade | By modifying initramfs packed in the upgrade kernel.
 
 # Extract ubifs images
 
