@@ -8,6 +8,8 @@ busybox | Working | [rootfs](https://github.com/OpenNoah/rootfs)
 
 # Reverse engineering upgrade.bin
 
+https://github.com/OpenNoah/NoahSplit
+
 Package | Comment
 ----|----
 upgrade.bin extraction | Can extract sections, can extract ubifs images.
