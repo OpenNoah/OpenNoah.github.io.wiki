@@ -10,8 +10,8 @@ busybox | Working | [rootfs](https://github.com/OpenNoah/rootfs)
 
 Package | Progress | Comment
 ----|----|----
-upgrade.bin extraction | Partially working | Can extract sections, can extract ubifs images.
-upgrade.bin creation | Partially working | Can generate upgrade.bin, but no checksum support.
+upgrade.bin extraction | Working | Can extract sections, can extract ubifs images.
+upgrade.bin creation | Working | Can generate upgrade.bin, has checksum support.
 Customised upgrade | Working | By modifying initramfs packed in the upgrade kernel.
 
 # Extract ubifs images
