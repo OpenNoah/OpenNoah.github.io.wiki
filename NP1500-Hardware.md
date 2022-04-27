@@ -37,6 +37,10 @@ Boot select | Yes | [USB boot working](https://github.com/OpenNoah/usbboot)
 **PD7**  | -           | Q *1*          | Back     | Enter    | L *)*    | P *0*
 **PD14** | Enter (Top) | PgDown/B (Top) | Space    | B *:*    | G *,*    | Y *6*
 
+## Right (Top) key PCB test point location
+
+![rightkey_q50.jpg](https://opennoah.github.io/assets/NP1500/rightkey_q50.jpg)
+
 # WLAN card interface
 
 GND | 5V | PC9  | PD21 | PC11 | PC16 | PD19 | PD20

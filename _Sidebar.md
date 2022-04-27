@@ -9,6 +9,7 @@
 * NP1500
  + [Hardware](NP1500-Hardware)
  + [Software](NP1500-Software)
+ + [Gallery](NP1500-Gallery)
 * NP2150
  + [Hardware](NP2150-Hardware)
  + [Software](NP2150-Software)
