@@ -10,10 +10,11 @@ np1501 | 1622 / 1701 | SM (Samsung)
 
 Hardware | Part number | Features
 ----|----|----
-CPU | Ingenic JZ4740 | **336MHz** JzRISC 32bits (mipsel)
-SDRAM | [HY57V561620FTP-6](https://www.skhynix.com/product/filedata/fileDownload.do?seq=4487) | **64MiB** (2x 4Banks x 4M x 16bits)
-NAND (np1500) | Manufacturer ID: 0xad, Chip ID: 0xd3 | **2GiB** (2x 4096Blocks x 128Pages x (2k+?)Bytes)
-NAND (np1501) | [K9GAG08U0M](https://opennoah.github.io/datasheet/K9GAG08X0D_0.0TSOP.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+218)Bytes)
+CPU | Ingenic JZ4740 [PM](https://opennoah.github.io/datasheet/JZ4740_pm.pdf) [DS](https://opennoah.github.io/datasheet/JZ4740_ds.pdf) | **336MHz** JzRISC 32bits (mipsel)
+SDRAM | [HY57V561620FTP-6](https://opennoah.github.io/datasheet/HY57V561620FTP-H.pdf) | **64MiB** (2x 4Banks x 4M x 16bits)
+NAND (np1500) | Manufacturer ID: 0xad, Chip ID: 0xd3 | **2GiB** (2x 4096Blocks x 128Pages x (2k+64)Bytes)
+NAND (np1501) | [K9GAG08U0M](https://opennoah.github.io/datasheet/U9_K9GAG08U0M.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+128)Bytes)
+LCD | [PT035TN01-v3](https://opennoah.github.io/datasheet/PT035TN01-v3.pdf) | 320x240 8-bit RGB mode
 
 # Interfaces
 
@@ -74,7 +75,7 @@ PC23 | INPUT, HIGH | ?
 PC24-PC26 | AF0 | Memory controller: Write enable 1-3
 PC27 | OUTPUT | MMC/SD power, active low
 PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
-PC30 | INPUT | Memory controller: NAND ready/busy?
+PC30 | INPUT | Memory controller: NAND ready/busy
 PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
 ||
 PD0-PD1 | IO | Matrix keyboard column
