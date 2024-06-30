@@ -1,5 +1,6 @@
 # Software
 * [Common](Common-Software)
+* [QEMU](qemu)
 
 # Devices variants
 * NP1380
