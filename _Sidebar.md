@@ -3,7 +3,7 @@
 ## Software
 
 * [Common](Common-Software)
-* [QEMU](qemu)
+* [QEMU Emulation](QEMU-Emulation)
 
 ## Devices variants
 
