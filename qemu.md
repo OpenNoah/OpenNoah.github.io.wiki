@@ -8,7 +8,7 @@ Here using NP1380 as an example:
 ## Build bootrom
 
 Download source code from: \
-https://github.com/OpenNoah/nandboot/tree/bootrom_jz4740
+<https://github.com/OpenNoah/nandboot/tree/bootrom_jz4740>
 
 Build file `build/bootrom.bin`:
 
@@ -20,10 +20,10 @@ make
 ## Create initial NAND image
 
 Download upgrade.bin from official website: \
-https://downloads.youxuepai.com/source/list.shtml#80&name=NP1380
+<https://downloads.youxuepai.com/source/list.shtml#80&name=NP1380>
 
 Get scripts from: \
-https://github.com/OpenNoah/NoahSplit \
+<https://github.com/OpenNoah/NoahSplit> \
 See: `scripts/upgrade_to_nand_dump.sh`
 
 ### Build mkpkg tool
@@ -57,8 +57,7 @@ TODO
 ## Build QEMU
 
 Download source code from: \
-https://github.com/OpenNoah/qemu
-
+<https://github.com/OpenNoah/qemu>
 
 ```shell
 ./configure --target-list=mipsel-softmmu,mipsel-linux-user --disable-docs
@@ -87,7 +86,7 @@ This starts a VNC server at port `5910`.
 Connect to VNC server, run `c` command in QEMU console to start booting. \
 (WIP) Press right arrow key within 1 second to start firmware flashing process.
 
-# VirtualNOAH project (deprecated)
+## VirtualNOAH project (deprecated)
 
 See: \
-https://github.com/OpenNoah/virtualnoah
+<https://github.com/OpenNoah/virtualnoah>
