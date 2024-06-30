@@ -1,8 +1,5 @@
 # QEMU Noah device emulation
 
-Source code: \
-https://github.com/OpenNoah/qemu
-
 Supported boards: \
 NP1380
 
@@ -10,17 +7,17 @@ Here using NP1380 as an example:
 
 ## Build bootrom
 
-Source code: \
+Download source code from: \
 https://github.com/OpenNoah/nandboot/tree/bootrom_jz4740
+
+Build file `build/bootrom.bin`:
 
 ```shell
 make clean
 make
 ```
 
-Output at: `build/bootrom.bin`
-
-## Create initial NAND image for QEMU
+## Create initial NAND image
 
 Download upgrade.bin from official website: \
 https://downloads.youxuepai.com/source/list.shtml#80&name=NP1380
@@ -53,6 +50,21 @@ make mkpkg
 qemu-img convert -f raw -O qcow2 nand.bin nand.qcow2
 ```
 
+## Create SD card image
+
+TODO
+
+## Build QEMU
+
+Download source code from: \
+https://github.com/OpenNoah/qemu
+
+
+```shell
+./configure --target-list=mipsel-softmmu,mipsel-linux-user --disable-docs
+make -j8
+```
+
 ## Start QEMU
 
 ```shell
@@ -70,7 +82,7 @@ qemu-img convert -f raw -O qcow2 nand.bin nand.qcow2
     -display vnc=:10
 ```
 
-This opens a VNC server at port `5910`.
+This starts a VNC server at port `5910`.
 
 Connect to VNC server, run `c` command in QEMU console to start booting. \
 (WIP) Press right arrow key within 1 second to start firmware flashing process.
