@@ -1,5 +1,7 @@
 # QEMU Noah device emulation
 
+For building QEMU for Windows, check out this page: [QEMU for Windows](QEMU-Windows)
+
 Supported boards: \
 `NP1380`
 
