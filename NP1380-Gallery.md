@@ -1,6 +1,7 @@
 # Annotated PCB photos
 
 ## [Top layer](https://opennoah.github.io/assets/NP1380/Top.svg)
+Correction: CPU ISA revision is MIPS R1
 
 ![PCB top layer](https://opennoah.github.io/assets/NP1380/Top.svg)
 
