@@ -123,6 +123,38 @@ Download source code from: \
 make -j8
 ```
 
+## Keypad mapping file
+
+Keypad is now supported. \
+The `gpio-matrix-keypad` device includes a very basic config parser for mapping keyboard input to matrix keypad.
+
+Key names can be found in [qemu/qapi/ui.json](https://github.com/OpenNoah/qemu/blob/2741c0e71aa18235883fa25d4dacf8337a66c278/qapi/ui.json#L951C12-L951C20)
+
+Create a yaml mapping file named `keymap_noah-np1380.yaml`:
+
+```yaml
+---
+# For key names, check QKeyCode_lookup in qapi-types-ui.c
+keymap:
+  row-0:
+    col-0: "right"  # RIGHT
+    col-1: "left"   # LEFT
+    col-2: "f2"     # SOUND
+    col-3: "equal"  # VOL+
+  row-1:
+    col-0: "up"     # UP
+    col-1: "down"   # DOWN
+    col-2: "f1"     # MENU
+    col-3: "minus"  # VOL-
+  row-2:
+    col-0: "ret"    # ENTER
+    col-1: "esc"    # ESCAPE
+    col-2: "pgdn"   # PAGE DOWN
+    col-3: "pgup"   # PAGE UP
+  row-3:
+    col-4:  "f12"   # POWER
+```
+
 ## Start QEMU
 
 ```shell
@@ -139,13 +171,27 @@ make -j8
     -blockdev driver=file,node-name=mmc_qcow2,filename=mmc_overlay.qcow2 \
     -blockdev qcow2,node-name=mmc,file=mmc_qcow2 \
     -device sd-card,spec_version=3,drive=mmc \
-    -display vnc=:10
+    -global gpio-matrix-keypad.map-file=keymap_noah-np1380.yaml \
+    -spice port=5910,disable-ticketing=on \
+    -display none \
+    -audio spice
 ```
 
-This starts a VNC server at port `5910`.
+This starts a SPICE server at port `5910`. \
+SPICE is used instead of VNC for remote audio support.
 
-Connect to VNC server, run `c` command in QEMU console to start booting. \
+Connect to SPICE server, run `c` command in QEMU console to start booting. \
 (WIP) Press right arrow key within 1 second to start firmware flashing process.
+
+Here is an example spice.vv file for SPICE connection using virt-viewer (also available on Windows):
+```
+[virt-viewer]
+type=spice
+host=localhost
+port=5910
+delete-this-file=0
+fullscreen=0
+```
 
 ## VirtualNOAH project (deprecated)
 
