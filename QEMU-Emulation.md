@@ -183,7 +183,7 @@ SPICE is used instead of VNC for remote audio support.
 Connect to SPICE server, run `c` command in QEMU console to start booting. \
 (WIP) Press right arrow key within 1 second to start firmware flashing process.
 
-Here is an example spice.vv file for SPICE connection using virt-viewer (also available on Windows):
+Here is an example `spice.vv` file for SPICE connection using virt-viewer (also available on Windows):
 ```ini
 [virt-viewer]
 type=spice
