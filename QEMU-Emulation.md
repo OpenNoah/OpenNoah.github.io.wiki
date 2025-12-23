@@ -152,7 +152,7 @@ keymap:
     col-2: "pgdn"   # PAGE DOWN
     col-3: "pgup"   # PAGE UP
   row-3:
-    col-4:  "f12"   # POWER
+    col-4: "f12"    # POWER
 ```
 
 ## Start QEMU
