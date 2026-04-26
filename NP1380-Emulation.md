@@ -110,7 +110,7 @@ Download source code from: \
 <https://github.com/OpenNoah/qemu>
 
 ```shell
-./configure --target-list=mipsel-softmmu --disable-docs
+./configure --target-list=mipsel-softmmu --disable-docs --enable-spice
 make -j8
 ```
 
