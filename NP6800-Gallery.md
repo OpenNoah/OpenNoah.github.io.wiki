@@ -39,3 +39,6 @@ TODO
 ![Image_151814529846617.jpg](https://opennoah.github.io/assets/NP6800/Image_151814529846617.jpg)
 
 </details>
+
+Some higher resolution images available at
+https://github.com/OpenNoah/OpenNoah.github.io/issues/2#issuecomment-2864616500
