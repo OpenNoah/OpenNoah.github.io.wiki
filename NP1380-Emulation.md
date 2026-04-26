@@ -254,8 +254,6 @@ fullscreen=0
 
 </details>
 
-<details><summary>Video</summary>
+### Video
 
-![Screen Recording 2025-11-08 013458.mp4](https://opennoah.github.io/assets/NP1380/qemu/Screen%20Recording%202025-11-08%20013458.mp4)
-
-</details>
+[Screen Recording 2025-11-08 013458.mp4](https://opennoah.github.io/assets/NP1380/qemu/Screen%20Recording%202025-11-08%20013458.mp4)
