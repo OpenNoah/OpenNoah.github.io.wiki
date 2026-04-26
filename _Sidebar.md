@@ -10,6 +10,7 @@
 * NP1380
   * [Hardware](NP1380-Hardware)
   * [Software](NP1380-Software)
+  * [Emulation](NP1380-Emulation)
   * [Gallery](NP1380-Gallery)
 
 * NP1500
@@ -21,3 +22,9 @@
   * [Hardware](NP2150-Hardware)
   * [Software](NP2150-Software)
   * [Gallery](NP2150-Gallery)
+
+* NP6800
+  * [Hardware](NP6800-Hardware)
+  * [Software](NP6800-Software)
+  * [Emulation](NP6800-Emulation)
+  * [Gallery](NP6800-Gallery)
