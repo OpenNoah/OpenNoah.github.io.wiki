@@ -121,26 +121,25 @@ system_image=image_overlay.qcow2
 mmc_image=mmc_overlay.qcow2
 
 ./qemu-system-mipsel \
-	-M noah_np6800 -cpu JZ4750 \
-	-d guest_errors,unimp \
-	-bios jz4750.bin \
-	-parallel null \
-	-serial none \
-	-serial none \
-	-serial none \
-	-serial vc \
-	-monitor vc \
-	-spice port=5910,disable-ticketing=on \
-	-display none \
-	-audio spice \
-	\
-	-blockdev driver=file,node-name=mmc0_qcow2,filename=$system_image \
-	-blockdev qcow2,node-name=mmc0,file=mmc0_qcow2 \
-	-device sd-card,spec_version=3,drive=mmc0,bus=sd-bus-msc0 \
-	\
-	-blockdev driver=file,node-name=mmc1_qcow2,filename=$mmc_image \
-	-blockdev qcow2,node-name=mmc1,file=mmc1_qcow2 \
-	-device sd-card,spec_version=3,drive=mmc1,bus=sd-bus-msc1
+    -M noah_np6800 -cpu JZ4750 \
+    -d guest_errors,unimp \
+    -bios jz4750.bin \
+    -parallel null \
+    -serial none \
+    -serial none \
+    -serial none \
+    -serial mon:stdio \
+    -spice port=5910,disable-ticketing=on \
+    -display none \
+    -audio spice \
+    \
+    -blockdev driver=file,node-name=mmc0_qcow2,filename=$system_image \
+    -blockdev qcow2,node-name=mmc0,file=mmc0_qcow2 \
+    -device sd-card,spec_version=3,drive=mmc0,bus=sd-bus-msc0 \
+    \
+    -blockdev driver=file,node-name=mmc1_qcow2,filename=$mmc_image \
+    -blockdev qcow2,node-name=mmc1,file=mmc1_qcow2 \
+    -device sd-card,spec_version=3,drive=mmc1,bus=sd-bus-msc1
 ```
 
 Force `PC17` to 0 in `qemu/hw/mips/noah_np6800.c` to flash firmware.

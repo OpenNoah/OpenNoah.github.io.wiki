@@ -33,21 +33,25 @@ Get scripts from: \
 
 ## Create initial NAND image
 
-See: `qemu/upgrade_to_nand_dump.sh`
+See: `qemu/create_nand_image.sh`
 
 ```shell
 #!/bin/bash -x
-src=upgrade.bin
+src=$1 #upgrade.bin
 pkg=upgrade.pkg
-nand=nand_dump_oob.bin
-qcow2=nand_dump_oob.qcow2
+nand=nand_image.bin
+qcow2=nand_image.qcow2
 
 # Extract data sections from upgrade.bin
-./mkpkg --type=np1000 --extract $src $pkg
+[ -f $pkg ] || ./mkpkg --type=np1000 --extract $src $pkg
 
 # Create NAND image
 # Ignore errors as it does not support ubifs file system format yet
-./create_nand_dump.py -s $((2*1024*1024*1024)) -p 4096 -o 128 $pkg $nand
+rm -f $nand
+./create_nand_image.py -s $((2*1024*1024*1024)) -p 4096 -o 128 $pkg $nand
+
+# (Optional) Write fake serial number
+./write_serial.py -p 4096 -o 128 0x00201000 "QEMU $(date -Iseconds)" $nand
 
 # (Optional) Convert NAND image to qcow2 format
 qemu-img convert -f raw -O qcow2 $nand $qcow2
@@ -100,7 +104,7 @@ qemu-img convert -f raw -O qcow2 $out $out_qcow2
 Optionally create qcow2 overlay files, as snapshots.
 
 ```shell
-qemu-img create -f qcow2 -F qcow2 -b nand_dump_oob.qcow2 nand_overlay.qcow2
+qemu-img create -f qcow2 -F qcow2 -b nand_image.qcow2 nand_overlay.qcow2
 qemu-img create -f qcow2 -F qcow2 -b mmc.qcow2 mmc_overlay.qcow2
 ```
 
@@ -110,8 +114,10 @@ Download source code from: \
 <https://github.com/OpenNoah/qemu>
 
 ```shell
-./configure --target-list=mipsel-softmmu --disable-docs --enable-spice
-make -j8
+mkdir -p build
+cd build
+../configure --target-list=mipsel-softmmu --disable-docs --disable-plugins --enable-spice
+make -j$(nproc)
 ```
 
 # Keypad mapping file
@@ -149,31 +155,31 @@ keymap:
 # Start QEMU
 
 ```shell
+system_image=nand_overlay.qcow2
+mmc_image=mmc_overlay.qcow2
+
 ./qemu-system-mipsel \
     -M noah_np1380 -cpu JZ4740 \
     -d guest_errors,unimp \
     -bios bootrom.bin \
     -parallel null \
-    -serial vc \
-    -monitor vc \
-    -blockdev driver=file,node-name=nand_qcow2,filename=nand_overlay.qcow2 \
-    -blockdev qcow2,node-name=nand,file=nand_qcow2 \
-    -global ingenic-emc-nand.drive=nand \
-    -blockdev driver=file,node-name=mmc_qcow2,filename=mmc_overlay.qcow2 \
-    -blockdev qcow2,node-name=mmc,file=mmc_qcow2 \
-    -device sd-card,spec_version=3,drive=mmc \
+    -serial mon:stdio \
     -global gpio-matrix-keypad.map-file=keymap_noah-np1380.yaml \
     -spice port=5910,disable-ticketing=on \
     -display none \
-    -audio spice
+    -audio spice \
+    \
+    -blockdev driver=file,node-name=nand_qcow2,filename=$system_image \
+    -blockdev qcow2,node-name=nand,file=nand_qcow2 \
+    -global ingenic-emc-nand.drive=nand \
+    \
+    -blockdev driver=file,node-name=mmc_qcow2,filename=$mmc_image \
+    -blockdev qcow2,node-name=mmc,file=mmc_qcow2 \
+    -device sd-card,spec_version=3,drive=mmc \
 ```
 
 This starts a SPICE server at port `5910`. \
-SPICE is used instead of VNC for remote audio support.
-
-Connect to SPICE server, run `c` command in QEMU console to start booting. \
-(WIP) Press right arrow key within 1 second to start firmware flashing process.
-
+SPICE is used instead of VNC for remote audio support. \
 Here is an example `spice.vv` file for SPICE connection using virt-viewer (also available on Windows):
 ```ini
 [virt-viewer]
@@ -183,6 +189,9 @@ port=5910
 delete-this-file=0
 fullscreen=0
 ```
+
+Force `PD1` to 0 in `qemu/hw/mips/noah_np1380.c` to flash firmware. \
+See `FIRMWARE_UPGRADE` in that file.
 
 # Gallery
 
