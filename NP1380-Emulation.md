@@ -1,37 +1,9 @@
-# Build bootrom
+NP1380-specific steps.
 
-Download source code from: \
-<https://github.com/OpenNoah/nandboot/tree/bootrom_jz4740>
-
-Build file `build/bootrom.bin`:
-
-```shell
-make clean
-make
-```
-
-# Build NoahSplit tool
-
-Download source code from: \
-<https://github.com/OpenNoah/NoahSplit>
-
-Build `mkpkg` tool:
-
-```shell
-make mkpkg
-```
-
-This tool is used to extract `upgrade.bin`.
-
-# Create disk images
+# Create initial NAND image
 
 Download upgrade.bin from official website: \
 <https://downloads.youxuepai.com/source/list.shtml#80&name=NP1380>
-
-Get scripts from: \
-<https://github.com/OpenNoah/tools>
-
-## Create initial NAND image
 
 See: `qemu/create_nand_image.sh`
 
@@ -57,67 +29,12 @@ rm -f $nand
 qemu-img convert -f raw -O qcow2 $nand $qcow2
 ```
 
-## Create SD card image
-
-See: `qemu/create_mmc_image.sh`
-
-Script needs to be run as root.
-
-```shell
-#!/bin/bash -ex
-in=upgrade.bin
-out=mmc.bin
-out_qcow2=mmc.qcow2
-
-# Create sparse image file
-rm -f $out
-touch $out
-truncate -s 4G $out
-
-# Create partition table
-sfdisk $out <<SFDISK
-label: dos
-start=2048, size=8386560, type=0c
-SFDISK
-
-# Format drive
-lo=$(losetup -f --show $out -o $((512*2048)))
-mkfs.vfat -F 32 $lo
-mkdir -p mnt
-mount -t vfat $lo mnt
-
-# Copy files to mmc
-cp $in mnt/upgrade.bin
-
-# Done, clean up
-df -h mnt
-umount mnt
-rmdir mnt
-/sbin/losetup -d $lo
-
-# (Optional) Convert to qcow2
-qemu-img convert -f raw -O qcow2 $out $out_qcow2
-```
-
 ## Create qcow2 overlay files
 
-Optionally create qcow2 overlay files, as snapshots.
+Optionally create qcow2 overlay files, as snapshots, like this:
 
 ```shell
 qemu-img create -f qcow2 -F qcow2 -b nand_image.qcow2 nand_overlay.qcow2
-qemu-img create -f qcow2 -F qcow2 -b mmc.qcow2 mmc_overlay.qcow2
-```
-
-# Build QEMU
-
-Download source code from: \
-<https://github.com/OpenNoah/qemu>
-
-```shell
-mkdir -p build
-cd build
-../configure --target-list=mipsel-softmmu --disable-docs --disable-plugins --enable-spice
-make -j$(nproc)
 ```
 
 # Keypad mapping file
@@ -161,7 +78,7 @@ mmc_image=mmc_overlay.qcow2
 ./qemu-system-mipsel \
     -M noah_np1380 -cpu JZ4740 \
     -d guest_errors,unimp \
-    -bios bootrom.bin \
+    -bios jz4740.bin \
     -parallel null \
     -serial mon:stdio \
     -global gpio-matrix-keypad.map-file=keymap_noah-np1380.yaml \

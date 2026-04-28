@@ -1,36 +1,9 @@
-# Build bootrom
+NP6800-specific steps.
 
-Download source code from: \
-<https://github.com/OpenNoah/bootrom>
-
-Build file `zig-out/bin/jz4750.bin`:
-
-```shell
-zig build --release=small
-```
-
-# Build NoahSplit tool
-
-Download source code from: \
-<https://github.com/OpenNoah/NoahSplit>
-
-Build `mkpkg` tool:
-
-```shell
-make mkpkg
-```
-
-This tool is used to extract `upgrade.bin`.
-
-# Create disk images
+# Create initial system image
 
 Download upgrade.bin from official website: \
 <https://downloads.youxuepai.com/source/list.shtml#118&name=NP6800/NP6800+>
-
-Get scripts from: \
-<https://github.com/OpenNoah/tools>
-
-## Create initial NAND image
 
 See: `qemu/create_system_image.sh`
 
@@ -53,65 +26,12 @@ rm -f $image
 qemu-img convert -f raw -O qcow2 $image $qcow2
 ```
 
-## Create SD card image
-
-See: `qemu/create_mmc_image.sh`
-
-Script needs to be run as root.
-
-```shell
-#!/bin/bash -ex
-in=upgrade.bin
-out=mmc.bin
-out_qcow2=mmc.qcow2
-
-# Create sparse image file
-rm -f $out
-touch $out
-truncate -s 4G $out
-
-# Create partition table
-sfdisk $out <<SFDISK
-label: dos
-start=2048, size=8386560, type=0c
-SFDISK
-
-# Format drive
-lo=$(losetup -f --show $out -o $((512*2048)))
-mkfs.vfat -F 32 $lo
-mkdir -p mnt
-mount -t vfat $lo mnt
-
-# Copy files to mmc
-cp $in mnt/upgrade.bin
-
-# Done, clean up
-df -h mnt
-umount mnt
-rmdir mnt
-/sbin/losetup -d $lo
-
-# (Optional) Convert to qcow2
-qemu-img convert -f raw -O qcow2 $out $out_qcow2
-```
-
 ## Create qcow2 overlay files
 
-Optionally create qcow2 overlay files, as snapshots.
+Optionally create qcow2 overlay files, as snapshots, like this:
 
 ```shell
 qemu-img create -f qcow2 -F qcow2 -b image.qcow2 image_overlay.qcow2
-qemu-img create -f qcow2 -F qcow2 -b mmc.qcow2 mmc_overlay.qcow2
-```
-
-# Build QEMU
-
-Download source code from: \
-<https://github.com/OpenNoah/qemu>
-
-```shell
-./configure --target-list=mipsel-softmmu --disable-docs --enable-spice
-make -j8
 ```
 
 # Start QEMU
