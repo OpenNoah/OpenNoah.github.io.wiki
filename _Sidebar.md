@@ -24,7 +24,11 @@
   * [Gallery](NP2150-Gallery)
 
 * NP6800
-  * [Hardware](NP6800-Hardware)
-  * [Software](NP6800-Software)
+  * NP6800+ w/o touchscreen
   * [Emulation](NP6800-Emulation)
-  * [Gallery](NP6800-Gallery)
+
+* NP6800+
+  * [Hardware](NP6800+-Hardware)
+  * [Software](NP6800+-Software)
+  * [Emulation](NP6800+-Emulation)
+  * [Gallery](NP6800+-Gallery)
