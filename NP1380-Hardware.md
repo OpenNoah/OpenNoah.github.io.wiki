@@ -44,49 +44,64 @@ S6: SOUND | LT5 | RT4 |
 **RT3** | VOL+ | VOL- | PGUP
 
 # GPIO configuration
-Group | Config | Function
----|---|---
-PA0-PA31 | AF0 | Memory controller: Data bus
-||
-PB0-PB16 | AF0 | Memory controller: Address bus
-PB17-PB18 | OUTPUT | ?
-PB19-PB24 | AF0 | Memory controller: SDRAM specific
-PB25-PB26 | AF0 | Memory controller: Chip select
-PB27 | INT, HIGH/LOW | MMC/SD detection, 1: Present
-PB28 | INPUT | ?
-PB29 | INT, LOW | ?
-PB30 | INPUT | ?
-PB31 | AF0 | Memory controller: Write enable 0
-||
-PC0-PC7 | AF0 | LCD controller: Data bus
-PC8 | OUTPUT | ?
-PC9 | OUTPUT | LCD enable, 1: on
-PC10-PC17 | `[17:10]=II_IIIIOI` | ?
-PC18-PC20 | AF0 | LCD controller: Clock & sync
-PC21-PC22 | OUTPUT | ?
-PC23 | INPUT | u-boot: LCD Select: IO_C23=1
-PC24-PC26 | AF0 | Memory controller: Write enable 1-3
-PC27 | OUTPUT | MMC/SD power, active low
-PC28-PC29 | AF0 | Memory controller: NAND RD&WR enables
-PC30 | INPUT | Memory controller: NAND ready/busy
-PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
-||
-PD0 | INPUT | Matrix keyboard: RT3
-PD1 | INPUT | Matrix keyboard: LT3/RT4
-PD2 | INPUT/OUTPUT | Matrix keyboard: LT7
-PD3 | INPUT/OUTPUT | Matrix keyboard: LT6
-PD4-PD6 | INPUT | ?
-PD7 | OUTPUT/INPUT | Matrix keyboard: RT7
-PD8-PD13 | AF0 | MMC/SD controller
-PD14 | INPUT | ?
-PD15 | INPUT | Matrix keyboard: LT5/RT6
-PD16 | INPUT | ?
-PD17 | INPUT | Matrix keyboard: LT4/RT5
-PD18-PD21 | AF0 | SSI
-PD22-PD24 | INPUT | ?
-PD25-PD26 | AF1 | UART0
-PD27 | AF0/OUTPUT | PWM4 output, LCD backlight
-PD28 | OUTPUT | ?
-PD29 | AF1/0 | Power button, 0: Pressed
-PD30 | INPUT | ?
-PD31 | OUTPUT | ?
+
+## GPIO port A
+
+Pin  | Mode | Function
+-----|------|---------
+31:0 | AF0  | Memory controller: Data bus
+
+## GPIO port B
+
+Pin   | Mode   | Function
+------|--------|---------
+31    | AF0    | Memory controller: Write enable 0
+30    | INPUT  | Charging status, 1: charging done
+29    | INT    | USB device port, 1: connected
+28    | INPUT  | ?
+27    | INT    | MMC/SD detection, 1: Present
+26:25 | AF0    | Memory controller: Chip select
+24:19 | AF0    | Memory controller: SDRAM specific
+18:17 | OUTPUT | ?
+16:0  | AF0    | Memory controller: Address bus
+
+## GPIO port C
+
+Pin   | Mode   | Function
+------|--------|---------
+31    | INPUT  | JTAG(SEL=0)/UART(SEL=1) select
+30    | INPUT  | Memory controller: NAND ready/busy
+29:28 | AF0    | Memory controller: NAND RD&WR enables
+27    | OUTPUT | MMC/SD power, active low
+26:24 | AF0    | Memory controller: Write enable 1-3
+23    | INPUT  | LCD select, 0: `KD035G6`, 1: `PT035TN01_V5`
+22:21 | OUTPUT | ?
+20:18 | AF0    | LCD controller: Clock & sync
+17:10 | GPIO   | `[17:10]=II_IIIIOI`
+9     | OUTPUT | LCD enable, 1: on
+8     | OUTPUT | ?
+7:0   | AF0    | LCD controller: Data bus
+
+## GPIO port D
+
+Pin   | Mode   | Function
+------|--------|---------
+31    | OUTPUT | ?
+30    | INPUT  | ?
+29    | AF1/0  | Power button, 0: Pressed
+28    | OUTPUT | ?
+27    | AF0    | PWM4 output, LCD backlight
+26:25 | AF1    | UART0
+24:22 | INPUT  | ?
+21:18 | AF0    | SSI
+17    | INPUT  | Matrix keyboard: LT4/RT5
+16    | INPUT  | ?
+6:4   | INPUT  | ?
+15    | INPUT  | Matrix keyboard: LT5/RT6
+14    | INPUT  | ?
+13:8  | AF0    | MMC/SD controller
+7     | GPIO   | Matrix keyboard: RT7
+3     | GPIO   | Matrix keyboard: LT6
+2     | GPIO   | Matrix keyboard: LT7
+1     | INPUT  | Matrix keyboard: LT3/RT4
+0     | INPUT  | Matrix keyboard: RT3
