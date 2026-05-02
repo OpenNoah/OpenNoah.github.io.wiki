@@ -79,7 +79,9 @@ Pin   | Mode | Function
 Pin   | Mode | Function
 ------|------|---------
 31    | NC   | -
-30:22 | GPIO | ?
+30    | GPIO | ?
+29    | GPIO | 0: charging, 1: done
+28:22 | GPIO | ?
 21:18 | AF0  | LCD
 17:16 | GPIO | ?
 15:0  | AF0  | LCD
@@ -94,7 +96,7 @@ Pin   | Mode | Function
 Pin   | Mode | Function
 ------|------|---------
 31    | NC   | -
-30    | GPIO | WKUP
+30    | INT  | WKUP, power button, 0: pressed
 29    | NC   | -
 28    | GPIO | ?
 27:26 | AF1  | UART2
@@ -102,14 +104,17 @@ Pin   | Mode | Function
 21    | AF1  | PCM
 20    | AF0  | PWM
 19:18 | AF1  | PCM
-17:16 | GPIO | ?
+17    | GPIO | ?
+16    | INT  | USB device controller 1: connected
 15:14 | NC   | -
 13:12 | AF0  | I2C
 11:9  | GPIO | ?
 8     | GPIO | Keyboard
 7:6   | GPIO | ?
 5     | GPIO | Keyboard
-4:0   | GPIO | ?
+4:3   | GPIO | ?
+2     | INT  | MMC1 1: inserted
+1:0   | GPIO | ?
 
 ## GPIO port F
 
@@ -123,7 +128,9 @@ Pin   | Mode | Function
 31:24 | NC   | -
 23    | GPIO | ?
 22:21 | GPIO | Keyboard
-20:18 | GPIO | ?
+20    | GPIO | ?
+19    | INT  | External power, 1: connected
+18    | INT  | RTC interrupt?
 17:16 | AF0  | UART3
 15:10 | AF0  | MSC1 4-bit
 9:8   | AF0  | MSC0
