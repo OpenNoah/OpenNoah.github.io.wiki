@@ -65,8 +65,10 @@ keymap:
     col-1: "esc"    # ESCAPE
     col-2: "pgdn"   # PAGE DOWN
     col-3: "pgup"   # PAGE UP
-  row-3:
-    col-4: "f12"    # POWER
+  pin-0: "f12"      # Power button
+  pin-1: "f9"       # Charging not done
+  pin-2: "f10"      # Disconnect USB device port
+  pin-3: "f11"      # Disconnect SD card
 ```
 
 # Start QEMU

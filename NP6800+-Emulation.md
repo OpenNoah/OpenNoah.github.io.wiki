@@ -135,6 +135,10 @@ keymap:
     row-13: "comma"         # ,
     row-15: "l"             # l
   pin-0: "pause"            # power
+# pin-1:  PD29: Charging not done
+# pin-2:  PF19: Disconnect external power
+# pin-3:  PE2:  Disconnect SD card
+# pin-4:  PE16: Disconnect USB device port
 ```
 
 This creates this mapping: \
