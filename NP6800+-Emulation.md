@@ -134,10 +134,22 @@ keymap:
     row-12: "pgdn"          # 下页 page down
     row-13: "comma"         # ,
     row-15: "l"             # l
+  pin-0: "pause"            # power
 ```
 
 This creates this mapping: \
 ![Keyboard mapping](https://opennoah.github.io/assets/NP6800/np6800_keyboard_mapping.svg)
+
+Some dedicated pins are connected to special functions:
+
+Pin   | Function
+------|---------
+pin-0 | Power button
+pin-1 | Charging not done
+pin-2 | Disconnects external power
+pin-3 | Disconnects SD card
+pin-4 | Disconnects USB device port
+
 
 # Start QEMU
 
