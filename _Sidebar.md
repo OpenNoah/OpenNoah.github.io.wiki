@@ -32,3 +32,12 @@
   * [Software](NP6800+-Software)
   * [Emulation](NP6800+-Emulation)
   * [Gallery](NP6800+-Gallery)
+
+* NP7000
+  * [Hardware](NP7000-Hardware)
+  * [Software](NP7000-Software)
+  * [Emulation](NP7000-Emulation)
+
+* NP7000+
+  * NP7000 with 8 GiB storage
+  * [Emulation](NP7000+-Emulation)

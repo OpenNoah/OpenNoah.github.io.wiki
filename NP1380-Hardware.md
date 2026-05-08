@@ -6,6 +6,7 @@ CPU | Ingenic JZ4740 [PM](https://opennoah.github.io/datasheet/JZ4740_pm.pdf) [D
 SDRAM | [HY57V561620FTP-H](https://opennoah.github.io/datasheet/HY57V561620FTP-H.pdf) | **64MiB** (2x 4Banks x 4M x 16bits)
 NAND | [K9GAG08U0M](https://opennoah.github.io/datasheet/U9_K9GAG08U0M.pdf) | **2GiB** (4096Blocks x 128Pages x (4k+128)Bytes)
 LCD | [PT035TN01-v3](https://opennoah.github.io/datasheet/PT035TN01-v3.pdf) | 320x240 8-bit RGB mode
+UDC | Mentor Graphics Inventra HDRC [DOC](https://linux-sunxi.org/File:Musbmhdrc.pdf) | With DMA support
 
 # Interfaces
 

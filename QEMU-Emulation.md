@@ -9,6 +9,8 @@ For device-specific steps, see:
 * [NP1380](NP1380-Emulation)
 * [NP6800](NP6800-Emulation)
 * [NP6800+](NP6800+-Emulation)
+* [NP7000](NP7000-Emulation)
+* [NP7000+](NP7000+-Emulation)
 
 # Build bootrom
 

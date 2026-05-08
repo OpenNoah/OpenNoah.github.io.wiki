@@ -170,7 +170,7 @@ mmc_image=mmc_overlay.qcow2
     -serial none \
     -serial none \
     -serial mon:stdio \
-	-global gpio-matrix-keypad.map-file=keymap.yaml \
+    -global gpio-matrix-keypad.map-file=keymap.yaml \
     -spice port=5910,disable-ticketing=on \
     -display none \
     -audio spice \
