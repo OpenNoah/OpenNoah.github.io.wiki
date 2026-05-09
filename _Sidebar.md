@@ -23,6 +23,10 @@
   * [Software](NP2150-Software)
   * [Gallery](NP2150-Gallery)
 
+* NP2300+
+  * [Hardware](NP2300+-Hardware)
+  * [Emulation](NP2300+-Emulation)
+
 * NP6800
   * NP6800+ w/o touchscreen
   * [Emulation](NP6800-Emulation)

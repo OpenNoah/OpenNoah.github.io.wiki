@@ -69,13 +69,13 @@ Pin   | Mode | Function
 Pin   | Mode | Function
 ------|------|---------
 30    | INT  | WKUP: Home button, 0: pressed
-12    | GPIO | 0: MSC1 inserted
+12    | GPIO | 0: MSC1 SD card inserted
 10    | GPIO | 0: Headphone connected
-8     | GPIO | 0: USB connected
+8     | GPIO | 1: USB connected
 6     | GPIO | 1: charger connected
 5     | GPIO | VOL- button, 0: pressed
 4     | GPIO | VOL+ button, 0: pressed
-2     | GPIO | 1: charing done
+2     | GPIO | 1: charging done
 
 ## GPIO port F
 
