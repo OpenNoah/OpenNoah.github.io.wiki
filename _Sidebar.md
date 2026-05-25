@@ -21,6 +21,7 @@
 * NP2150
   * [Hardware](NP2150-Hardware)
   * [Software](NP2150-Software)
+  * [Emulation](NP2150-Emulation)
   * [Gallery](NP2150-Gallery)
 
 * NP2300+
