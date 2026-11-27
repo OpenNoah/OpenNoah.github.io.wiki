@@ -47,6 +47,8 @@ GND | 5V | PC9  | PD21 | PC11 | PC16 | PD19 | PD20
 ----|----|------|------|------|------|------|------
 GND | 5V | PC15 | PC13 | PC14 | PC12 | PD18 | PC10
 
+Header pitch: 1.27 mm / 50 mil
+
 ![wlan_port.svg](https://opennoah.github.io/assets/NP1500/wlan_port.svg)
 
 # GPIO configuration
