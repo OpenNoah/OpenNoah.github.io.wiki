@@ -1,5 +1,7 @@
 # QEMU Noah device emulation
 
+For building QEMU natively on Windows (MSYS2), check out this page: [Building a static qemu for Windows with MSYS2](QEMU-Windows-Native)
+
 For cross compiling QEMU for Windows, check out this page: [Cross-compiling qemu for mingw-w64](QEMU-Windows-Cross)
 
 This page describes steps common to all devices.
