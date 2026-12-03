@@ -7,6 +7,12 @@
 
 ## Devices variants
 
+* NP1100
+  * [Hardware](NP1100-Hardware)
+  * [Software](NP1100-Software)
+  * [Emulation](NP1100-Emulation)
+  * [Gallery](NP1100-Gallery)
+
 * NP1380
   * [Hardware](NP1380-Hardware)
   * [Software](NP1380-Software)

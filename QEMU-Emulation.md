@@ -8,6 +8,7 @@ This page describes steps common to all devices.
 
 For device-specific steps, see:
 
+* [NP1100](NP1100-Emulation)
 * [NP1380](NP1380-Emulation)
 * [NP2150](NP2150-Emulation)
 * [NP2300+](NP2300+-Emulation)
