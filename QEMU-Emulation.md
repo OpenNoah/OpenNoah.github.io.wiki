@@ -1,6 +1,6 @@
 # QEMU Noah device emulation
 
-For building QEMU for Windows, check out this page: [QEMU for Windows](QEMU-Windows)
+For cross compiling QEMU for Windows, check out this page: [Cross-compiling qemu for mingw-w64](QEMU-Windows-Cross)
 
 This page describes steps common to all devices.
 
