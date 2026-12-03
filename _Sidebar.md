@@ -16,6 +16,7 @@
 * NP1500
   * [Hardware](NP1500-Hardware)
   * [Software](NP1500-Software)
+  * [Emulation](NP1500-Emulation)
   * [Gallery](NP1500-Gallery)
 
 * NP2150
