@@ -8,6 +8,16 @@
         (,/'    (_,(,/'            /'    (_____,/'   (_____,/'    (_____,/'
 ```
 
+# Boot log
+
+Serial console capture of a normal system boot (ROM -> U-Boot ->
+Linux 2.6.24.3 -> UBI rootfs -> OPie desktop), from a QEMU session
+with the Spring Edition V1.4.0 firmware:
+
+[qemu-uart-boot-v140.log](https://opennoah.github.io/assets/NP1500/qemu-uart-boot-v140.log)
+
+The raw capture contains ANSI color codes, NUL bytes and GBK text.
+
 # linux-new kernel
 
 Kernel version 5.17.3
