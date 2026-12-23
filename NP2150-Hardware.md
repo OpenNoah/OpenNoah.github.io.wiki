@@ -25,7 +25,33 @@ Presumably the USB hub chip also serves the USB-HOST port.
 
 # Keypad layout
 
-Matrix keyboard is connected to the I2C IO port chip.
+Matrix keyboard is connected to the CAT9555 I2C IO port chip.
+
+Signal | Connection
+----|----
+I2C address | 0x20 (A2, A1, A0 = 0)
+I/O0.0-I/O0.7 (P0.x) | Output, scan lines, active low
+I/O1.0-I/O1.7 (P1.x) | Input, key lines, 0: pressed
+INT | PD2, active low
+Power | PD30, 0: on
+
+## Matrix layout
+
+&nbsp;   | **P1.0** | **P1.1** | **P1.2** | **P1.3** | **P1.4** | **P1.5** | **P1.6** | **P1.7**
+---------|----------|----------|----------|----------|----------|----------|----------|------------
+**P0.0** | VOL+     | Menu     | Back     | PgDown   | PgUp     | P        | 0        | Back (2nd)
+**P0.1** | VOL-     | Caps     | Help     | , *"*    | L *)*    | O        | 9        | -
+**P0.2** | -        | Sound    | Left     | M *\\*   | K *(*    | I        | 8        | -
+**P0.3** | Enter    | Del      | Right    | N *;*    | J *\**   | U        | 7        | -
+**P0.4** | Space    | Z *<*    | Shift    | B *:*    | H *.*    | Y        | 6        | Enter (2nd)
+**P0.5** | IME      | S *@*    | A *!*    | V *?*    | G *,*    | T        | 5        | -
+**P0.6** | Down     | W        | Q        | C */*    | F *%*    | R        | 4        | -
+**P0.7** | Up       | 2        | 1        | X *>*    | D *#*    | E        | 3        | Shift (2nd)
+
+Decoded from the key table and scan code of the vendor kernel, not traced on the PCB:
+
+- *(2nd)*: The kernel has a second position for Back, Enter and Shift on P1.7. The keyboard has only one of each key, so these may not be fitted.
+- VOL+ and VOL-: The kernel only gives two key codes, 120 (P0.0) and 121 (P0.1). The directions are assumed from the [NP1380](NP1380-Hardware#matrix-layout), which uses the same codes.
 
 # GPIO configuration
 Group | Config | Function
@@ -53,7 +79,7 @@ PC30 | INPUT | Memory controller: NAND ready/busy
 PC31 | INPUT | JTAG(SEL=0)/UART(SEL=1) select
 ||
 PD0-PD1 | INPUT | ?
-PD2 | INT, LOW | ?
+PD2 | INT, LOW | Matrix keyboard: CAT9555 interrupt
 PD3 | INT, LOW | ?
 PD4 | OUTPUT | LCD backlight, 1: on
 PD5 | INPUT | ?
