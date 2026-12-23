@@ -51,7 +51,7 @@ Power | PD30, 0: on
 Decoded from the key table and scan code of the vendor kernel, not traced on the PCB:
 
 - *(2nd)*: The kernel has a second position for Back, Enter and Shift on P1.7. The keyboard has only one of each key, so these may not be fitted.
-- VOL+ and VOL-: The kernel only gives two key codes, 120 (P0.0) and 121 (P0.1). The directions are assumed from the [NP1380](NP1380-Hardware#matrix-layout), which uses the same codes.
+- VOL+ and VOL-: Key codes 120 (P0.0) and 121 (P0.1). The directions were confirmed by sending these codes to the vendor software in QEMU.
 
 # GPIO configuration
 Group | Config | Function
